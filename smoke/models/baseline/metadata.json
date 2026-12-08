@@ -1,0 +1,21 @@
+{
+  "model_name": "baseline_majority_dict",
+  "model_type": "majority_dict",
+  "label_names": [
+    "O",
+    "B-PER",
+    "I-PER",
+    "B-ORG",
+    "I-ORG",
+    "B-LOC",
+    "I-LOC"
+  ],
+  "repair_bio": true,
+  "fallback_tag": "O",
+  "params": {
+    "fallback_tag": "O",
+    "case_sensitive": true,
+    "repair_bio": true
+  },
+  "vocab_size": 1215
+}

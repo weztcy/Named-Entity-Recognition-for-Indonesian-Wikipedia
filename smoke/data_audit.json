@@ -1,0 +1,874 @@
+{
+  "created_at_utc": "2026-12-04T03:50:02.774416+00:00",
+  "seed": 42,
+  "split_id": "3fc2d449490fe5ee",
+  "subset_applied": true,
+  "smoke": true,
+  "subset_limits": {
+    "train": 300,
+    "validation": 150,
+    "test": 150
+  },
+  "dataset_contract": {
+    "repo": "unimelb-nlp/wikiann",
+    "config": "id",
+    "revision": "f0a3be6dc5564c0cc4150bb660144800a1f539d4",
+    "downloaded_at_utc": "2026-12-04T01:58:34.813875+00:00",
+    "dataset_name": "wikiann",
+    "config_name": "id",
+    "splits_manifest_rows": {
+      "validation": 10000,
+      "test": 10000,
+      "train": 20000
+    },
+    "columns": [
+      "tokens",
+      "ner_tags",
+      "langs",
+      "spans"
+    ],
+    "schema": {
+      "tokens": "List(Value('string'))",
+      "ner_tags": "List(ClassLabel(names=['O', 'B-PER', 'I-PER', 'B-ORG', 'I-ORG', 'B-LOC', 'I-LOC']))",
+      "langs": "List(Value('string'))",
+      "spans": "List(Value('string'))"
+    },
+    "label_names": [
+      "O",
+      "B-PER",
+      "I-PER",
+      "B-ORG",
+      "I-ORG",
+      "B-LOC",
+      "I-LOC"
+    ],
+    "label_id_to_name": {
+      "0": "O",
+      "1": "B-PER",
+      "2": "I-PER",
+      "3": "B-ORG",
+      "4": "I-ORG",
+      "5": "B-LOC",
+      "6": "I-LOC"
+    }
+  },
+  "raw_anomalies": {
+    "train": {
+      "initial_rows": 20000,
+      "valid_rows": 20000,
+      "invalid_rows": 0,
+      "empty_sequences": 0,
+      "empty_tokens": 0,
+      "whitespace_tokens": 0,
+      "length_mismatches": 0,
+      "unknown_tag_ids": 0,
+      "invalid_bio_transitions": 0,
+      "examples": []
+    },
+    "validation": {
+      "initial_rows": 10000,
+      "valid_rows": 10000,
+      "invalid_rows": 0,
+      "empty_sequences": 0,
+      "empty_tokens": 0,
+      "whitespace_tokens": 0,
+      "length_mismatches": 0,
+      "unknown_tag_ids": 0,
+      "invalid_bio_transitions": 0,
+      "examples": []
+    },
+    "test": {
+      "initial_rows": 10000,
+      "valid_rows": 10000,
+      "invalid_rows": 0,
+      "empty_sequences": 0,
+      "empty_tokens": 0,
+      "whitespace_tokens": 0,
+      "length_mismatches": 0,
+      "unknown_tag_ids": 0,
+      "invalid_bio_transitions": 0,
+      "examples": []
+    }
+  },
+  "raw_internal_duplicates": {
+    "train": {
+      "unique_token_sequences": 14160,
+      "duplicate_groups_same_tags": 1352,
+      "duplicate_extra_rows_same_tags": 5839,
+      "conflict_groups": 1,
+      "conflict_rows": 2,
+      "conflict_examples": [
+        {
+          "tokens": [
+            "I",
+            "Need",
+            "Romance",
+            "2012",
+            "''"
+          ],
+          "occurrences": [
+            {
+              "row_index": 16143,
+              "tags": [
+                "B-ORG",
+                "I-ORG",
+                "I-ORG",
+                "O",
+                "O"
+              ]
+            },
+            {
+              "row_index": 19166,
+              "tags": [
+                "B-ORG",
+                "I-ORG",
+                "I-ORG",
+                "I-ORG",
+                "O"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "validation": {
+      "unique_token_sequences": 7525,
+      "duplicate_groups_same_tags": 549,
+      "duplicate_extra_rows_same_tags": 2475,
+      "conflict_groups": 0,
+      "conflict_rows": 0,
+      "conflict_examples": []
+    },
+    "test": {
+      "unique_token_sequences": 7432,
+      "duplicate_groups_same_tags": 584,
+      "duplicate_extra_rows_same_tags": 2567,
+      "conflict_groups": 1,
+      "conflict_rows": 2,
+      "conflict_examples": [
+        {
+          "tokens": [
+            "Leo",
+            "Soekoto",
+            ",",
+            "SJ",
+            "."
+          ],
+          "occurrences": [
+            {
+              "row_index": 1114,
+              "tags": [
+                "B-PER",
+                "I-PER",
+                "O",
+                "O",
+                "O"
+              ]
+            },
+            {
+              "row_index": 8562,
+              "tags": [
+                "B-PER",
+                "I-PER",
+                "O",
+                "B-ORG",
+                "O"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "raw_cross_split_overlaps": {
+    "unique_train_test_overlap": 1341,
+    "unique_validation_test_overlap": 833,
+    "unique_train_validation_overlap": 1353,
+    "unique_train_union_val_test_overlap": 2180,
+    "cross_split_annotation_conflicts_count": 1,
+    "cross_split_annotation_conflicts": [
+      {
+        "tokens": [
+          "I",
+          "Am",
+          "Legend",
+          "''"
+        ],
+        "splits": {
+          "train": [
+            [
+              "B-LOC",
+              "I-LOC",
+              "I-LOC",
+              "O"
+            ]
+          ],
+          "validation": [
+            [
+              "B-ORG",
+              "I-ORG",
+              "I-ORG",
+              "O"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "filtering_rules": [
+    "1. Validate each row for non-empty tokens, matching tokens/ner_tags length, known tag IDs, and valid BIO transitions.",
+    "2. Prioritize official splits in order: test > validation > train.",
+    "3. Preserve all valid rows in official test split (noting any internal test conflicts in evaluation reporting).",
+    "4. Exclude validation rows whose exact token tuple appears in test.",
+    "5. Exclude train rows whose exact token tuple appears in filtered validation or test.",
+    "6. In remaining train rows, remove entire token-tuple groups with conflicting tag annotations, and deterministically keep only the lowest row_index for identical-tag duplicate groups."
+  ],
+  "filtering_summary": {
+    "validation_excluded_test_overlap": 3011,
+    "train_excluded_test_overlap": 6126,
+    "train_excluded_validation_overlap": 1143,
+    "train_conflict_groups_excluded": 1,
+    "train_conflict_rows_excluded": 2,
+    "train_conflict_examples": [
+      {
+        "tokens": [
+          "I",
+          "Need",
+          "Romance",
+          "2012",
+          "''"
+        ],
+        "occurrences": [
+          {
+            "row_index": 16143,
+            "tags": [
+              "B-ORG",
+              "I-ORG",
+              "I-ORG",
+              "O",
+              "O"
+            ]
+          },
+          {
+            "row_index": 19166,
+            "tags": [
+              "B-ORG",
+              "I-ORG",
+              "I-ORG",
+              "I-ORG",
+              "O"
+            ]
+          }
+        ]
+      }
+    ],
+    "train_duplicate_same_tags_excluded": 750,
+    "pre_subset_kept_counts": {
+      "train": 11979,
+      "validation": 6989,
+      "test": 10000
+    },
+    "final_kept_counts": {
+      "train": 300,
+      "validation": 150,
+      "test": 150
+    },
+    "post_filter_overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "raw_split_stats": {
+    "train": {
+      "num_sequences": 20000,
+      "num_tokens": 124125,
+      "no_entity_sequences": 0,
+      "no_entity_ratio": 0.0,
+      "tag_frequencies": {
+        "O": 55944,
+        "B-PER": 8051,
+        "I-PER": 12940,
+        "B-ORG": 7334,
+        "I-ORG": 16802,
+        "B-LOC": 7541,
+        "I-LOC": 15513
+      },
+      "sequence_length_tokens": {
+        "count": 20000,
+        "min": 3,
+        "max": 62,
+        "mean": 6.2062,
+        "median": 5.0,
+        "p95": 13.0
+      },
+      "entity_support": {
+        "PER": 8051,
+        "ORG": 7334,
+        "LOC": 7541
+      },
+      "total_entities": 22926,
+      "entity_length_tokens_overall": {
+        "count": 22926,
+        "min": 1,
+        "max": 40,
+        "mean": 2.974,
+        "median": 3.0,
+        "p95": 5.0
+      },
+      "entity_length_tokens_by_type": {
+        "PER": {
+          "count": 8051,
+          "min": 1,
+          "max": 11,
+          "mean": 2.6073,
+          "median": 2.0,
+          "p95": 5.0
+        },
+        "ORG": {
+          "count": 7334,
+          "min": 1,
+          "max": 40,
+          "mean": 3.291,
+          "median": 3.0,
+          "p95": 6.0
+        },
+        "LOC": {
+          "count": 7541,
+          "min": 1,
+          "max": 8,
+          "mean": 3.0572,
+          "median": 4.0,
+          "p95": 4.0
+        }
+      },
+      "entity_length_histogram_by_type": {
+        "PER": {
+          "1": 534,
+          "2": 4280,
+          "3": 1869,
+          "4": 843,
+          "5": 329,
+          "6": 128,
+          "7": 49,
+          "8": 11,
+          "9": 7,
+          "11": 1
+        },
+        "ORG": {
+          "1": 1033,
+          "2": 1378,
+          "3": 2075,
+          "4": 1445,
+          "5": 726,
+          "6": 344,
+          "7": 198,
+          "8": 66,
+          "9": 39,
+          "10": 19,
+          "11": 3,
+          "12": 2,
+          "13": 1,
+          "14": 2,
+          "15": 1,
+          "40": 2
+        },
+        "LOC": {
+          "1": 1812,
+          "2": 785,
+          "3": 614,
+          "4": 4068,
+          "5": 123,
+          "6": 39,
+          "7": 91,
+          "8": 9
+        }
+      }
+    },
+    "validation": {
+      "num_sequences": 10000,
+      "num_tokens": 61913,
+      "no_entity_sequences": 0,
+      "no_entity_ratio": 0.0,
+      "tag_frequencies": {
+        "O": 27924,
+        "B-PER": 3975,
+        "I-PER": 6417,
+        "B-ORG": 3760,
+        "I-ORG": 8402,
+        "B-LOC": 3707,
+        "I-LOC": 7728
+      },
+      "sequence_length_tokens": {
+        "count": 10000,
+        "min": 3,
+        "max": 58,
+        "mean": 6.1913,
+        "median": 5.0,
+        "p95": 13.0
+      },
+      "entity_support": {
+        "PER": 3975,
+        "ORG": 3760,
+        "LOC": 3707
+      },
+      "total_entities": 11442,
+      "entity_length_tokens_overall": {
+        "count": 11442,
+        "min": 1,
+        "max": 20,
+        "mean": 2.9705,
+        "median": 3.0,
+        "p95": 5.0
+      },
+      "entity_length_tokens_by_type": {
+        "PER": {
+          "count": 3975,
+          "min": 1,
+          "max": 11,
+          "mean": 2.6143,
+          "median": 2.0,
+          "p95": 5.0
+        },
+        "ORG": {
+          "count": 3760,
+          "min": 1,
+          "max": 20,
+          "mean": 3.2346,
+          "median": 3.0,
+          "p95": 6.0
+        },
+        "LOC": {
+          "count": 3707,
+          "min": 1,
+          "max": 8,
+          "mean": 3.0847,
+          "median": 4.0,
+          "p95": 4.0
+        }
+      },
+      "entity_length_histogram_by_type": {
+        "PER": {
+          "1": 300,
+          "2": 2086,
+          "3": 885,
+          "4": 409,
+          "5": 194,
+          "6": 67,
+          "7": 21,
+          "8": 9,
+          "9": 3,
+          "11": 1
+        },
+        "ORG": {
+          "1": 564,
+          "2": 705,
+          "3": 1045,
+          "4": 758,
+          "5": 380,
+          "6": 163,
+          "7": 87,
+          "8": 27,
+          "9": 14,
+          "10": 8,
+          "11": 4,
+          "12": 4,
+          "20": 1
+        },
+        "LOC": {
+          "1": 854,
+          "2": 384,
+          "3": 312,
+          "4": 2020,
+          "5": 68,
+          "6": 29,
+          "7": 37,
+          "8": 3
+        }
+      }
+    },
+    "test": {
+      "num_sequences": 10000,
+      "num_tokens": 61834,
+      "no_entity_sequences": 0,
+      "no_entity_ratio": 0.0,
+      "tag_frequencies": {
+        "O": 27474,
+        "B-PER": 3969,
+        "I-PER": 6520,
+        "B-ORG": 3733,
+        "I-ORG": 8584,
+        "B-LOC": 3745,
+        "I-LOC": 7809
+      },
+      "sequence_length_tokens": {
+        "count": 10000,
+        "min": 3,
+        "max": 39,
+        "mean": 6.1834,
+        "median": 5.0,
+        "p95": 13.0
+      },
+      "entity_support": {
+        "PER": 3969,
+        "ORG": 3733,
+        "LOC": 3745
+      },
+      "total_entities": 11447,
+      "entity_length_tokens_overall": {
+        "count": 11447,
+        "min": 1,
+        "max": 14,
+        "mean": 3.0017,
+        "median": 3.0,
+        "p95": 5.0
+      },
+      "entity_length_tokens_by_type": {
+        "PER": {
+          "count": 3969,
+          "min": 1,
+          "max": 11,
+          "mean": 2.6427,
+          "median": 2.0,
+          "p95": 5.0
+        },
+        "ORG": {
+          "count": 3733,
+          "min": 1,
+          "max": 14,
+          "mean": 3.2995,
+          "median": 3.0,
+          "p95": 6.0
+        },
+        "LOC": {
+          "count": 3745,
+          "min": 1,
+          "max": 8,
+          "mean": 3.0852,
+          "median": 4.0,
+          "p95": 4.0
+        }
+      },
+      "entity_length_histogram_by_type": {
+        "PER": {
+          "1": 272,
+          "2": 2068,
+          "3": 895,
+          "4": 446,
+          "5": 173,
+          "6": 81,
+          "7": 18,
+          "8": 11,
+          "9": 4,
+          "11": 1
+        },
+        "ORG": {
+          "1": 520,
+          "2": 725,
+          "3": 1004,
+          "4": 749,
+          "5": 361,
+          "6": 215,
+          "7": 92,
+          "8": 36,
+          "9": 11,
+          "10": 14,
+          "11": 3,
+          "13": 2,
+          "14": 1
+        },
+        "LOC": {
+          "1": 884,
+          "2": 363,
+          "3": 297,
+          "4": 2072,
+          "5": 60,
+          "6": 20,
+          "7": 47,
+          "8": 2
+        }
+      }
+    }
+  },
+  "final_split_stats": {
+    "train": {
+      "num_sequences": 300,
+      "num_tokens": 2161,
+      "no_entity_sequences": 0,
+      "no_entity_ratio": 0.0,
+      "tag_frequencies": {
+        "O": 1202,
+        "B-PER": 156,
+        "I-PER": 237,
+        "B-ORG": 131,
+        "I-ORG": 284,
+        "B-LOC": 72,
+        "I-LOC": 79
+      },
+      "sequence_length_tokens": {
+        "count": 300,
+        "min": 4,
+        "max": 24,
+        "mean": 7.2033,
+        "median": 6.0,
+        "p95": 15.0
+      },
+      "entity_support": {
+        "PER": 156,
+        "ORG": 131,
+        "LOC": 72
+      },
+      "total_entities": 359,
+      "entity_length_tokens_overall": {
+        "count": 359,
+        "min": 1,
+        "max": 11,
+        "mean": 2.6713,
+        "median": 2.0,
+        "p95": 5.0
+      },
+      "entity_length_tokens_by_type": {
+        "PER": {
+          "count": 156,
+          "min": 1,
+          "max": 9,
+          "mean": 2.5192,
+          "median": 2.0,
+          "p95": 5.0
+        },
+        "ORG": {
+          "count": 131,
+          "min": 1,
+          "max": 11,
+          "mean": 3.1679,
+          "median": 3.0,
+          "p95": 6.0
+        },
+        "LOC": {
+          "count": 72,
+          "min": 1,
+          "max": 6,
+          "mean": 2.0972,
+          "median": 2.0,
+          "p95": 4.0
+        }
+      },
+      "entity_length_histogram_by_type": {
+        "PER": {
+          "1": 15,
+          "2": 87,
+          "3": 32,
+          "4": 11,
+          "5": 6,
+          "6": 3,
+          "7": 1,
+          "9": 1
+        },
+        "ORG": {
+          "1": 21,
+          "2": 29,
+          "3": 34,
+          "4": 26,
+          "5": 12,
+          "6": 3,
+          "7": 2,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1
+        },
+        "LOC": {
+          "1": 34,
+          "2": 15,
+          "3": 11,
+          "4": 8,
+          "5": 2,
+          "6": 2
+        }
+      }
+    },
+    "validation": {
+      "num_sequences": 150,
+      "num_tokens": 1037,
+      "no_entity_sequences": 0,
+      "no_entity_ratio": 0.0,
+      "tag_frequencies": {
+        "O": 546,
+        "B-PER": 70,
+        "I-PER": 112,
+        "B-ORG": 67,
+        "I-ORG": 149,
+        "B-LOC": 48,
+        "I-LOC": 45
+      },
+      "sequence_length_tokens": {
+        "count": 150,
+        "min": 3,
+        "max": 51,
+        "mean": 6.9133,
+        "median": 5.0,
+        "p95": 14.0
+      },
+      "entity_support": {
+        "PER": 70,
+        "ORG": 67,
+        "LOC": 48
+      },
+      "total_entities": 185,
+      "entity_length_tokens_overall": {
+        "count": 185,
+        "min": 1,
+        "max": 10,
+        "mean": 2.6541,
+        "median": 2.0,
+        "p95": 6.0
+      },
+      "entity_length_tokens_by_type": {
+        "PER": {
+          "count": 70,
+          "min": 1,
+          "max": 7,
+          "mean": 2.6,
+          "median": 2.0,
+          "p95": 5.0
+        },
+        "ORG": {
+          "count": 67,
+          "min": 1,
+          "max": 10,
+          "mean": 3.2239,
+          "median": 3.0,
+          "p95": 6.0
+        },
+        "LOC": {
+          "count": 48,
+          "min": 1,
+          "max": 8,
+          "mean": 1.9375,
+          "median": 1.0,
+          "p95": 4.0
+        }
+      },
+      "entity_length_histogram_by_type": {
+        "PER": {
+          "1": 9,
+          "2": 34,
+          "3": 13,
+          "4": 7,
+          "5": 5,
+          "6": 1,
+          "7": 1
+        },
+        "ORG": {
+          "1": 11,
+          "2": 17,
+          "3": 12,
+          "4": 14,
+          "5": 6,
+          "6": 5,
+          "9": 1,
+          "10": 1
+        },
+        "LOC": {
+          "1": 29,
+          "2": 8,
+          "3": 3,
+          "4": 6,
+          "7": 1,
+          "8": 1
+        }
+      }
+    },
+    "test": {
+      "num_sequences": 150,
+      "num_tokens": 994,
+      "no_entity_sequences": 0,
+      "no_entity_ratio": 0.0,
+      "tag_frequencies": {
+        "O": 463,
+        "B-PER": 68,
+        "I-PER": 111,
+        "B-ORG": 50,
+        "I-ORG": 125,
+        "B-LOC": 63,
+        "I-LOC": 114
+      },
+      "sequence_length_tokens": {
+        "count": 150,
+        "min": 4,
+        "max": 39,
+        "mean": 6.6267,
+        "median": 5.0,
+        "p95": 14.0
+      },
+      "entity_support": {
+        "PER": 68,
+        "ORG": 50,
+        "LOC": 63
+      },
+      "total_entities": 181,
+      "entity_length_tokens_overall": {
+        "count": 181,
+        "min": 1,
+        "max": 8,
+        "mean": 2.9337,
+        "median": 3.0,
+        "p95": 6.0
+      },
+      "entity_length_tokens_by_type": {
+        "PER": {
+          "count": 68,
+          "min": 1,
+          "max": 8,
+          "mean": 2.6324,
+          "median": 2.0,
+          "p95": 5.0
+        },
+        "ORG": {
+          "count": 50,
+          "min": 1,
+          "max": 8,
+          "mean": 3.5,
+          "median": 3.0,
+          "p95": 6.0
+        },
+        "LOC": {
+          "count": 63,
+          "min": 1,
+          "max": 7,
+          "mean": 2.8095,
+          "median": 3.0,
+          "p95": 4.0
+        }
+      },
+      "entity_length_histogram_by_type": {
+        "PER": {
+          "1": 3,
+          "2": 38,
+          "3": 19,
+          "4": 2,
+          "5": 3,
+          "6": 2,
+          "8": 1
+        },
+        "ORG": {
+          "1": 7,
+          "2": 6,
+          "3": 15,
+          "4": 8,
+          "5": 7,
+          "6": 6,
+          "8": 1
+        },
+        "LOC": {
+          "1": 18,
+          "2": 10,
+          "3": 6,
+          "4": 27,
+          "6": 1,
+          "7": 1
+        }
+      }
+    }
+  }
+}

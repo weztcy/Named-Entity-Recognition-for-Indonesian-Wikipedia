@@ -1,0 +1,97 @@
+{
+  "created_at_utc": "2026-12-04T04:00:20.196580+00:00",
+  "seed": 42,
+  "runtime_environment": {
+    "python_version": "3.15.2",
+    "python_implementation": "CPython",
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count_logical": 16,
+    "compute_device": "cpu"
+  },
+  "dataset_contract": {
+    "repo": "unimelb-nlp/wikiann",
+    "config": "id",
+    "revision": "f0a3be6dc5564c0cc4150bb660144800a1f539d4",
+    "downloaded_at_utc": "2026-12-04T01:58:34.813875+00:00",
+    "dataset_name": "wikiann",
+    "config_name": "id",
+    "splits_manifest_rows": {
+      "validation": 10000,
+      "test": 10000,
+      "train": 20000
+    },
+    "columns": [
+      "tokens",
+      "ner_tags",
+      "langs",
+      "spans"
+    ],
+    "schema": {
+      "tokens": "List(Value('string'))",
+      "ner_tags": "List(ClassLabel(names=['O', 'B-PER', 'I-PER', 'B-ORG', 'I-ORG', 'B-LOC', 'I-LOC']))",
+      "langs": "List(Value('string'))",
+      "spans": "List(Value('string'))"
+    },
+    "label_names": [
+      "O",
+      "B-PER",
+      "I-PER",
+      "B-ORG",
+      "I-ORG",
+      "B-LOC",
+      "I-LOC"
+    ],
+    "label_id_to_name": {
+      "0": "O",
+      "1": "B-PER",
+      "2": "I-PER",
+      "3": "B-ORG",
+      "4": "I-ORG",
+      "5": "B-LOC",
+      "6": "I-LOC"
+    }
+  },
+  "split_reference": {
+    "split_id": "32a6ae98b9308c78",
+    "assignments_path": "C:\\Users\\Dimas\\Downloads\\nlp\\nlp_projects\\dataset\\Named Entity Recognition for Indonesian Wikipedia\\outputs\\splits\\assignments.jsonl",
+    "split_meta_path": "C:\\Users\\Dimas\\Downloads\\nlp\\nlp_projects\\dataset\\Named Entity Recognition for Indonesian Wikipedia\\outputs\\splits\\split_meta.json",
+    "counts": {
+      "train": 11979,
+      "validation": 6989,
+      "test": 10000,
+      "excluded": 11032,
+      "total": 40000
+    },
+    "subset_applied": false,
+    "smoke": false
+  },
+  "baseline_model": {
+    "model_name": "baseline_majority_dict",
+    "model_dir": "C:\\Users\\Dimas\\Downloads\\nlp\\nlp_projects\\dataset\\Named Entity Recognition for Indonesian Wikipedia\\outputs\\models\\baseline",
+    "params": {
+      "fallback_tag": "O",
+      "case_sensitive": true,
+      "repair_bio": true
+    }
+  },
+  "selected_model": {
+    "model_name": "crf_context_affix_c005_005",
+    "model_type": "linear_chain_crf",
+    "model_dir": "C:\\Users\\Dimas\\Downloads\\nlp\\nlp_projects\\dataset\\Named Entity Recognition for Indonesian Wikipedia\\outputs\\models\\selected",
+    "params": {
+      "feature_set": "context_affix",
+      "algorithm": "lbfgs",
+      "c1": 0.05,
+      "c2": 0.05,
+      "max_iterations": 150,
+      "all_possible_transitions": true,
+      "repair_bio": true
+    }
+  },
+  "decoding": {
+    "bio_repair_enabled": true,
+    "bio_repair_rule": "Map unknown tags to 'O'; convert orphan 'I-X' without preceding 'B-X'/'I-X' to 'B-X'."
+  }
+}

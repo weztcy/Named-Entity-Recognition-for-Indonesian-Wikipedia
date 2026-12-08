@@ -1,0 +1,23 @@
+{
+  "model_name": "crf_context_affix_c005_005",
+  "model_type": "linear_chain_crf",
+  "label_names": [
+    "O",
+    "B-PER",
+    "I-PER",
+    "B-ORG",
+    "I-ORG",
+    "B-LOC",
+    "I-LOC"
+  ],
+  "repair_bio": true,
+  "params": {
+    "feature_set": "context_affix",
+    "algorithm": "lbfgs",
+    "c1": 0.05,
+    "c2": 0.05,
+    "max_iterations": 150,
+    "all_possible_transitions": true,
+    "repair_bio": true
+  }
+}

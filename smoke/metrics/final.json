@@ -1,0 +1,864 @@
+{
+  "evaluated_at_utc": "2026-12-04T03:50:35.349683+00:00",
+  "split_id": "3fc2d449490fe5ee",
+  "seed": 42,
+  "split_sizes": {
+    "train": 300,
+    "validation": 150,
+    "test": 150,
+    "excluded": 39400,
+    "total": 40000
+  },
+  "evaluation_protocol": {
+    "scheme": "strict_IOB2_entity_exact_match",
+    "bio_repair_applied_before_span_extraction": true,
+    "unit": "proportion in [0, 1]",
+    "rounding_rule": "Full float64 precision stored in JSON; report tables display 4 decimal places (or percentage with 2 decimals).",
+    "error_matching_priority": [
+      "exact_match",
+      "boundary_error_same_type",
+      "type_error_same_boundary",
+      "other_overlap_error",
+      "missed_entity",
+      "spurious_prediction"
+    ]
+  },
+  "validation_reference": {
+    "baseline_model_name": "baseline_majority_dict",
+    "selected_model_name": "crf_context_affix_c01_01",
+    "baseline_val_micro_f1": 0.043478,
+    "selected_val_micro_f1": 0.627907,
+    "val_examples": 150
+  },
+  "test_evaluation": {
+    "baseline": {
+      "model_name": "baseline_majority_dict",
+      "model_type": "majority_dict",
+      "params": {
+        "fallback_tag": "O",
+        "case_sensitive": true,
+        "repair_bio": true
+      },
+      "num_examples": 150,
+      "num_tokens": 994,
+      "token_accuracy": 0.5251509054325956,
+      "bio_repairs_applied": 0,
+      "micro": {
+        "precision": 0.03676470588235294,
+        "recall": 0.027624309392265192,
+        "f1": 0.03154574132492114,
+        "tp": 5,
+        "fp": 131,
+        "fn": 176,
+        "support": 181,
+        "predicted_count": 136
+      },
+      "per_type": {
+        "PER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 29,
+          "fn": 68,
+          "support": 68,
+          "predicted_count": 29
+        },
+        "ORG": {
+          "precision": 0.05555555555555555,
+          "recall": 0.04,
+          "f1": 0.046511627906976744,
+          "tp": 2,
+          "fp": 34,
+          "fn": 48,
+          "support": 50,
+          "predicted_count": 36
+        },
+        "LOC": {
+          "precision": 0.04225352112676056,
+          "recall": 0.047619047619047616,
+          "f1": 0.04477611940298507,
+          "tp": 3,
+          "fp": 68,
+          "fn": 60,
+          "support": 63,
+          "predicted_count": 71
+        }
+      },
+      "groups_without_support": [],
+      "by_span_length": {
+        "single_token": {
+          "precision": 0.023255813953488372,
+          "recall": 0.10714285714285714,
+          "f1": 0.03821656050955414,
+          "tp": 3,
+          "fp": 126,
+          "fn": 25,
+          "support": 28,
+          "predicted_count": 129
+        },
+        "multi_token": {
+          "precision": 0.2857142857142857,
+          "recall": 0.013071895424836602,
+          "f1": 0.024999999999999998,
+          "tp": 2,
+          "fp": 5,
+          "fn": 151,
+          "support": 153,
+          "predicted_count": 7
+        }
+      },
+      "error_analysis": {
+        "matching_priority": [
+          "exact_match",
+          "boundary_error_same_type",
+          "type_error_same_boundary",
+          "other_overlap_error",
+          "missed_entity",
+          "spurious_prediction"
+        ],
+        "counts": {
+          "exact_match": 5,
+          "boundary_error_same_type": 72,
+          "type_error_same_boundary": 3,
+          "other_overlap_error": 12,
+          "missed_entity": 89,
+          "spurious_prediction": 44
+        },
+        "by_reference_type": {
+          "PER": {
+            "exact_match": 0,
+            "boundary_error_same_type": 18,
+            "type_error_same_boundary": 0,
+            "other_overlap_error": 2,
+            "missed_entity": 48
+          },
+          "ORG": {
+            "exact_match": 2,
+            "boundary_error_same_type": 19,
+            "type_error_same_boundary": 1,
+            "other_overlap_error": 4,
+            "missed_entity": 24
+          },
+          "LOC": {
+            "exact_match": 3,
+            "boundary_error_same_type": 35,
+            "type_error_same_boundary": 2,
+            "other_overlap_error": 6,
+            "missed_entity": 17
+          }
+        }
+      }
+    },
+    "selected": {
+      "model_name": "crf_context_affix_c01_01",
+      "model_type": "linear_chain_crf",
+      "params": {
+        "feature_set": "context_affix",
+        "algorithm": "lbfgs",
+        "c1": 0.1,
+        "c2": 0.1,
+        "max_iterations": 150,
+        "all_possible_transitions": true,
+        "repair_bio": true
+      },
+      "num_examples": 150,
+      "num_tokens": 994,
+      "token_accuracy": 0.7977867203219315,
+      "bio_repairs_applied": 0,
+      "micro": {
+        "precision": 0.6337209302325582,
+        "recall": 0.6022099447513812,
+        "f1": 0.6175637393767707,
+        "tp": 109,
+        "fp": 63,
+        "fn": 72,
+        "support": 181,
+        "predicted_count": 172
+      },
+      "per_type": {
+        "PER": {
+          "precision": 0.7,
+          "recall": 0.7205882352941176,
+          "f1": 0.7101449275362319,
+          "tp": 49,
+          "fp": 21,
+          "fn": 19,
+          "support": 68,
+          "predicted_count": 70
+        },
+        "ORG": {
+          "precision": 0.4888888888888889,
+          "recall": 0.44,
+          "f1": 0.4631578947368421,
+          "tp": 22,
+          "fp": 23,
+          "fn": 28,
+          "support": 50,
+          "predicted_count": 45
+        },
+        "LOC": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6031746031746031,
+          "f1": 0.6333333333333333,
+          "tp": 38,
+          "fp": 19,
+          "fn": 25,
+          "support": 63,
+          "predicted_count": 57
+        }
+      },
+      "groups_without_support": [],
+      "by_span_length": {
+        "single_token": {
+          "precision": 0.5,
+          "recall": 0.39285714285714285,
+          "f1": 0.44,
+          "tp": 11,
+          "fp": 11,
+          "fn": 17,
+          "support": 28,
+          "predicted_count": 22
+        },
+        "multi_token": {
+          "precision": 0.6533333333333333,
+          "recall": 0.6405228758169934,
+          "f1": 0.6468646864686468,
+          "tp": 98,
+          "fp": 52,
+          "fn": 55,
+          "support": 153,
+          "predicted_count": 150
+        }
+      },
+      "error_analysis": {
+        "matching_priority": [
+          "exact_match",
+          "boundary_error_same_type",
+          "type_error_same_boundary",
+          "other_overlap_error",
+          "missed_entity",
+          "spurious_prediction"
+        ],
+        "counts": {
+          "exact_match": 109,
+          "boundary_error_same_type": 12,
+          "type_error_same_boundary": 36,
+          "other_overlap_error": 7,
+          "missed_entity": 17,
+          "spurious_prediction": 8
+        },
+        "by_reference_type": {
+          "PER": {
+            "exact_match": 49,
+            "boundary_error_same_type": 3,
+            "type_error_same_boundary": 11,
+            "other_overlap_error": 3,
+            "missed_entity": 2
+          },
+          "ORG": {
+            "exact_match": 22,
+            "boundary_error_same_type": 6,
+            "type_error_same_boundary": 11,
+            "other_overlap_error": 4,
+            "missed_entity": 7
+          },
+          "LOC": {
+            "exact_match": 38,
+            "boundary_error_same_type": 3,
+            "type_error_same_boundary": 14,
+            "other_overlap_error": 0,
+            "missed_entity": 8
+          }
+        }
+      }
+    }
+  },
+  "performance_delta_selected_minus_baseline": {
+    "micro_precision": 0.5969562243502052,
+    "micro_recall": 0.574585635359116,
+    "micro_f1": 0.5860179980518495,
+    "token_accuracy": 0.27263581488933597,
+    "per_type_f1": {
+      "PER": 0.7101449275362319,
+      "ORG": 0.4166462668298654,
+      "LOC": 0.5885572139303482
+    }
+  },
+  "selected_beats_baseline_on_test": true,
+  "dataset_conflicts_on_eval": {
+    "official_test_internal_conflicts": [
+      {
+        "tokens": [
+          "Leo",
+          "Soekoto",
+          ",",
+          "SJ",
+          "."
+        ],
+        "occurrences": [
+          {
+            "row_index": 1114,
+            "tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "O",
+              "O"
+            ]
+          },
+          {
+            "row_index": 8562,
+            "tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "B-ORG",
+              "O"
+            ]
+          }
+        ]
+      }
+    ],
+    "treatment": "Preserved official valid test rows as-is to avoid altering benchmark ground truth. Any deterministic model predicting one tag sequence for identical input tokens can match at most one of the conflicting annotations."
+  },
+  "qualitative_examples": {
+    "selection_rules": {
+      "single_token_success": "First test row with >=1 single-token entity and F1 == 1.0 (no multi-token entities preferred).",
+      "single_token_failure": "First test row with >=1 single-token entity and F1 < 1.0 (no multi-token entities preferred).",
+      "multi_token_success": "First test row with >=1 multi-token entity (len >= 2) and F1 == 1.0.",
+      "multi_token_failure": "First test row with >=1 multi-token entity (len >= 2) and F1 < 1.0.",
+      "adjacent_entities": "First test row containing directly adjacent reference entities (end_token == next.start_token).",
+      "internal_test_conflict": "Any test row belonging to a token sequence with conflicting labels inside official test."
+    },
+    "examples": {
+      "single_token_success": {
+        "example_id": "test:02085",
+        "tokens": [
+          "'",
+          "''",
+          "Argentina",
+          "''",
+          "'",
+          "-"
+        ],
+        "target_tags": [
+          "O",
+          "O",
+          "B-LOC",
+          "O",
+          "O",
+          "O"
+        ],
+        "target_entities": [
+          {
+            "start_token": 2,
+            "end_token": 3,
+            "type": "LOC",
+            "tokens": [
+              "Argentina"
+            ],
+            "text": "Argentina"
+          }
+        ],
+        "selected_pred_tags": [
+          "O",
+          "O",
+          "B-LOC",
+          "O",
+          "O",
+          "O"
+        ],
+        "selected_pred_entities": [
+          {
+            "start_token": 2,
+            "end_token": 3,
+            "type": "LOC",
+            "tokens": [
+              "Argentina"
+            ],
+            "text": "Argentina"
+          }
+        ],
+        "baseline_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        "baseline_pred_entities": [],
+        "selected_score": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "ref_count": 1,
+          "pred_count": 1,
+          "error_counts": {
+            "exact_match": 1
+          }
+        }
+      },
+      "single_token_failure": {
+        "example_id": "test:00685",
+        "tokens": [
+          "Ia",
+          "pernah",
+          "digambarkan",
+          "sebagai",
+          "“pengembara",
+          "terkaya",
+          "Eropa”",
+          "."
+        ],
+        "target_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "B-LOC",
+          "O"
+        ],
+        "target_entities": [
+          {
+            "start_token": 6,
+            "end_token": 7,
+            "type": "LOC",
+            "tokens": [
+              "Eropa”"
+            ],
+            "text": "Eropa”"
+          }
+        ],
+        "selected_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        "selected_pred_entities": [],
+        "baseline_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        "baseline_pred_entities": [],
+        "selected_score": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "f1": 0.0,
+          "ref_count": 1,
+          "pred_count": 0,
+          "error_counts": {
+            "missed_entity": 1
+          }
+        }
+      },
+      "multi_token_success": {
+        "example_id": "test:00006",
+        "tokens": [
+          "ALIH",
+          "Komune",
+          "di",
+          "departemen",
+          "Haute-Loire"
+        ],
+        "target_tags": [
+          "O",
+          "B-LOC",
+          "I-LOC",
+          "I-LOC",
+          "I-LOC"
+        ],
+        "target_entities": [
+          {
+            "start_token": 1,
+            "end_token": 5,
+            "type": "LOC",
+            "tokens": [
+              "Komune",
+              "di",
+              "departemen",
+              "Haute-Loire"
+            ],
+            "text": "Komune di departemen Haute-Loire"
+          }
+        ],
+        "selected_pred_tags": [
+          "O",
+          "B-LOC",
+          "I-LOC",
+          "I-LOC",
+          "I-LOC"
+        ],
+        "selected_pred_entities": [
+          {
+            "start_token": 1,
+            "end_token": 5,
+            "type": "LOC",
+            "tokens": [
+              "Komune",
+              "di",
+              "departemen",
+              "Haute-Loire"
+            ],
+            "text": "Komune di departemen Haute-Loire"
+          }
+        ],
+        "baseline_pred_tags": [
+          "O",
+          "B-LOC",
+          "O",
+          "B-LOC",
+          "O"
+        ],
+        "baseline_pred_entities": [
+          {
+            "start_token": 1,
+            "end_token": 2,
+            "type": "LOC",
+            "tokens": [
+              "Komune"
+            ],
+            "text": "Komune"
+          },
+          {
+            "start_token": 3,
+            "end_token": 4,
+            "type": "LOC",
+            "tokens": [
+              "departemen"
+            ],
+            "text": "departemen"
+          }
+        ],
+        "selected_score": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "ref_count": 1,
+          "pred_count": 1,
+          "error_counts": {
+            "exact_match": 1
+          }
+        }
+      },
+      "multi_token_failure": {
+        "example_id": "test:00400",
+        "tokens": [
+          "*Zona",
+          "Layanan",
+          "11",
+          "mencakup",
+          "wilayah",
+          "Sulawesi",
+          "Selatan",
+          ",",
+          "Sulawesi",
+          "Barat",
+          ",",
+          "dan",
+          "Sulawesi",
+          "Tenggara"
+        ],
+        "target_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "B-LOC",
+          "I-LOC",
+          "O",
+          "B-LOC",
+          "I-LOC",
+          "O",
+          "O",
+          "B-LOC",
+          "I-LOC"
+        ],
+        "target_entities": [
+          {
+            "start_token": 5,
+            "end_token": 7,
+            "type": "LOC",
+            "tokens": [
+              "Sulawesi",
+              "Selatan"
+            ],
+            "text": "Sulawesi Selatan"
+          },
+          {
+            "start_token": 8,
+            "end_token": 10,
+            "type": "LOC",
+            "tokens": [
+              "Sulawesi",
+              "Barat"
+            ],
+            "text": "Sulawesi Barat"
+          },
+          {
+            "start_token": 12,
+            "end_token": 14,
+            "type": "LOC",
+            "tokens": [
+              "Sulawesi",
+              "Tenggara"
+            ],
+            "text": "Sulawesi Tenggara"
+          }
+        ],
+        "selected_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "B-PER",
+          "I-PER",
+          "O",
+          "B-PER",
+          "I-PER",
+          "O",
+          "O",
+          "B-LOC",
+          "I-LOC"
+        ],
+        "selected_pred_entities": [
+          {
+            "start_token": 5,
+            "end_token": 7,
+            "type": "PER",
+            "tokens": [
+              "Sulawesi",
+              "Selatan"
+            ],
+            "text": "Sulawesi Selatan"
+          },
+          {
+            "start_token": 8,
+            "end_token": 10,
+            "type": "PER",
+            "tokens": [
+              "Sulawesi",
+              "Barat"
+            ],
+            "text": "Sulawesi Barat"
+          },
+          {
+            "start_token": 12,
+            "end_token": 14,
+            "type": "LOC",
+            "tokens": [
+              "Sulawesi",
+              "Tenggara"
+            ],
+            "text": "Sulawesi Tenggara"
+          }
+        ],
+        "baseline_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "B-PER",
+          "O",
+          "O",
+          "B-ORG",
+          "O",
+          "O",
+          "O",
+          "B-LOC"
+        ],
+        "baseline_pred_entities": [
+          {
+            "start_token": 6,
+            "end_token": 7,
+            "type": "PER",
+            "tokens": [
+              "Selatan"
+            ],
+            "text": "Selatan"
+          },
+          {
+            "start_token": 9,
+            "end_token": 10,
+            "type": "ORG",
+            "tokens": [
+              "Barat"
+            ],
+            "text": "Barat"
+          },
+          {
+            "start_token": 13,
+            "end_token": 14,
+            "type": "LOC",
+            "tokens": [
+              "Tenggara"
+            ],
+            "text": "Tenggara"
+          }
+        ],
+        "selected_score": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 2,
+          "f1": 0.3333333333333333,
+          "ref_count": 3,
+          "pred_count": 3,
+          "error_counts": {
+            "exact_match": 1,
+            "type_error_same_boundary": 2
+          }
+        }
+      },
+      "adjacent_entities": {
+        "example_id": "test:08785",
+        "tokens": [
+          "Dalam",
+          "``",
+          "Fortune",
+          "Cookie",
+          "Yang",
+          "Mencinta",
+          "(",
+          "Fortune",
+          "Cookie",
+          "in",
+          "Love",
+          ")",
+          "''"
+        ],
+        "target_tags": [
+          "O",
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG",
+          "B-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG",
+          "O"
+        ],
+        "target_entities": [
+          {
+            "start_token": 2,
+            "end_token": 7,
+            "type": "ORG",
+            "tokens": [
+              "Fortune",
+              "Cookie",
+              "Yang",
+              "Mencinta",
+              "("
+            ],
+            "text": "Fortune Cookie Yang Mencinta ("
+          },
+          {
+            "start_token": 7,
+            "end_token": 12,
+            "type": "ORG",
+            "tokens": [
+              "Fortune",
+              "Cookie",
+              "in",
+              "Love",
+              ")"
+            ],
+            "text": "Fortune Cookie in Love )"
+          }
+        ],
+        "selected_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG",
+          "O",
+          "O"
+        ],
+        "selected_pred_entities": [
+          {
+            "start_token": 7,
+            "end_token": 11,
+            "type": "ORG",
+            "tokens": [
+              "Fortune",
+              "Cookie",
+              "in",
+              "Love"
+            ],
+            "text": "Fortune Cookie in Love"
+          }
+        ],
+        "baseline_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "B-ORG",
+          "O",
+          "O"
+        ],
+        "baseline_pred_entities": [
+          {
+            "start_token": 10,
+            "end_token": 11,
+            "type": "ORG",
+            "tokens": [
+              "Love"
+            ],
+            "text": "Love"
+          }
+        ],
+        "selected_score": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "f1": 0.0,
+          "ref_count": 2,
+          "pred_count": 1,
+          "error_counts": {
+            "boundary_error_same_type": 1,
+            "missed_entity": 1
+          }
+        }
+      }
+    },
+    "internal_test_conflicts": []
+  }
+}

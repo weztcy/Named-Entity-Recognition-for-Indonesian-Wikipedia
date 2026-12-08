@@ -1,0 +1,22 @@
+{
+  "split_id": "32a6ae98b9308c78",
+  "seed": 42,
+  "dataset_repo": "unimelb-nlp/wikiann",
+  "dataset_config": "id",
+  "dataset_revision": "f0a3be6dc5564c0cc4150bb660144800a1f539d4",
+  "subset_applied": false,
+  "smoke": false,
+  "subset_limits": {
+    "train": null,
+    "validation": null,
+    "test": null
+  },
+  "counts": {
+    "train": 11979,
+    "validation": 6989,
+    "test": 10000,
+    "excluded": 11032,
+    "total": 40000
+  },
+  "created_at_utc": "2026-12-04T03:52:11.981634+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "spec": {
+    "repo": "unimelb-nlp/wikiann",
+    "config": "id",
+    "folder": "04_indonesian_ner",
+    "splits": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "columns": [
+      "tokens",
+      "ner_tags"
+    ]
+  },
+  "revision": "f0a3be6dc5564c0cc4150bb660144800a1f539d4",
+  "rows": {
+    "validation": 10000,
+    "test": 10000,
+    "train": 20000
+  },
+  "downloaded_at_utc": "2026-12-04T01:58:34.813875+00:00"
+}

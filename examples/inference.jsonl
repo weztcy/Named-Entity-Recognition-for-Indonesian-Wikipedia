@@ -1,0 +1,6 @@
+{"id": "ex-01-minimal", "tokens": ["Universitas", "Indonesia", "berada", "di", "Depok", "."]}
+{"id": "ex-02-compound", "tokens": ["Presiden", "Joko", "Widodo", "mengunjungi", "Kementerian", "Perhubungan", "Republik", "Indonesia", "di", "Jakarta", "Pusat", "."]}
+{"id": "ex-03-punctuation", "tokens": ["Mohammad", "Hatta", "lahir", "di", "Bukittinggi", ",", "Sumatera", "Barat", "pada", "tahun", "1902", "."]}
+{"id": "ex-04-org-parens", "tokens": ["PT", "Kereta", "Api", "Indonesia", "(", "Persero", ")", "beroperasi", "di", "Pulau", "Jawa", "."]}
+{"id": "ex-05-no-entity", "tokens": ["Hujan", "ringan", "turun", "sepanjang", "sore", "hari", "di", "pinggir", "jalan", "raya", "."]}
+{"id": "ex-06-empty", "tokens": []}

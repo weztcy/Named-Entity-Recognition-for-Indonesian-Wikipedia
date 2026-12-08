@@ -1,0 +1,1010 @@
+{
+  "evaluated_at_utc": "2026-12-04T04:00:50.489989+00:00",
+  "split_id": "32a6ae98b9308c78",
+  "seed": 42,
+  "split_sizes": {
+    "train": 11979,
+    "validation": 6989,
+    "test": 10000,
+    "excluded": 11032,
+    "total": 40000
+  },
+  "evaluation_protocol": {
+    "scheme": "strict_IOB2_entity_exact_match",
+    "bio_repair_applied_before_span_extraction": true,
+    "unit": "proportion in [0, 1]",
+    "rounding_rule": "Full float64 precision stored in JSON; report tables display 4 decimal places (or percentage with 2 decimals).",
+    "error_matching_priority": [
+      "exact_match",
+      "boundary_error_same_type",
+      "type_error_same_boundary",
+      "other_overlap_error",
+      "missed_entity",
+      "spurious_prediction"
+    ]
+  },
+  "validation_reference": {
+    "baseline_model_name": "baseline_majority_dict",
+    "selected_model_name": "crf_context_affix_c005_005",
+    "baseline_val_micro_f1": 0.279815,
+    "selected_val_micro_f1": 0.821673,
+    "val_examples": 6989
+  },
+  "test_evaluation": {
+    "baseline": {
+      "model_name": "baseline_majority_dict",
+      "model_type": "majority_dict",
+      "params": {
+        "fallback_tag": "O",
+        "case_sensitive": true,
+        "repair_bio": true
+      },
+      "num_examples": 10000,
+      "num_tokens": 61834,
+      "token_accuracy": 0.6760196655561665,
+      "bio_repairs_applied": 0,
+      "micro": {
+        "precision": 0.18698253459841663,
+        "recall": 0.2702891587315454,
+        "f1": 0.22104736729299135,
+        "tp": 3094,
+        "fp": 13453,
+        "fn": 8353,
+        "support": 11447,
+        "predicted_count": 16547
+      },
+      "per_type": {
+        "PER": {
+          "precision": 0.293274970155193,
+          "recall": 0.37137818090199043,
+          "f1": 0.32773763201778766,
+          "tp": 1474,
+          "fp": 3552,
+          "fn": 2495,
+          "support": 3969,
+          "predicted_count": 5026
+        },
+        "ORG": {
+          "precision": 0.19819988749296832,
+          "recall": 0.2831502812751138,
+          "f1": 0.23317891021398635,
+          "tp": 1057,
+          "fp": 4276,
+          "fn": 2676,
+          "support": 3733,
+          "predicted_count": 5333
+        },
+        "LOC": {
+          "precision": 0.0909825468648998,
+          "recall": 0.15033377837116155,
+          "f1": 0.11335950870834592,
+          "tp": 563,
+          "fp": 5625,
+          "fn": 3182,
+          "support": 3745,
+          "predicted_count": 6188
+        }
+      },
+      "groups_without_support": [],
+      "by_span_length": {
+        "single_token": {
+          "precision": 0.07316230456940485,
+          "recall": 0.5053699284009546,
+          "f1": 0.12782011620010564,
+          "tp": 847,
+          "fp": 10730,
+          "fn": 829,
+          "support": 1676,
+          "predicted_count": 11577
+        },
+        "multi_token": {
+          "precision": 0.45211267605633804,
+          "recall": 0.22996622658888546,
+          "f1": 0.30486398480428734,
+          "tp": 2247,
+          "fp": 2723,
+          "fn": 7524,
+          "support": 9771,
+          "predicted_count": 4970
+        }
+      },
+      "error_analysis": {
+        "matching_priority": [
+          "exact_match",
+          "boundary_error_same_type",
+          "type_error_same_boundary",
+          "other_overlap_error",
+          "missed_entity",
+          "spurious_prediction"
+        ],
+        "counts": {
+          "exact_match": 3094,
+          "boundary_error_same_type": 6495,
+          "type_error_same_boundary": 377,
+          "other_overlap_error": 396,
+          "missed_entity": 1085,
+          "spurious_prediction": 6185
+        },
+        "by_reference_type": {
+          "PER": {
+            "exact_match": 1474,
+            "boundary_error_same_type": 1838,
+            "type_error_same_boundary": 16,
+            "other_overlap_error": 121,
+            "missed_entity": 520
+          },
+          "ORG": {
+            "exact_match": 1057,
+            "boundary_error_same_type": 2169,
+            "type_error_same_boundary": 42,
+            "other_overlap_error": 156,
+            "missed_entity": 309
+          },
+          "LOC": {
+            "exact_match": 563,
+            "boundary_error_same_type": 2488,
+            "type_error_same_boundary": 319,
+            "other_overlap_error": 119,
+            "missed_entity": 256
+          }
+        }
+      }
+    },
+    "selected": {
+      "model_name": "crf_context_affix_c005_005",
+      "model_type": "linear_chain_crf",
+      "params": {
+        "feature_set": "context_affix",
+        "algorithm": "lbfgs",
+        "c1": 0.05,
+        "c2": 0.05,
+        "max_iterations": 150,
+        "all_possible_transitions": true,
+        "repair_bio": true
+      },
+      "num_examples": 10000,
+      "num_tokens": 61834,
+      "token_accuracy": 0.9345505708833328,
+      "bio_repairs_applied": 0,
+      "micro": {
+        "precision": 0.8683051444679352,
+        "recall": 0.8610989778981393,
+        "f1": 0.8646870476775298,
+        "tp": 9857,
+        "fp": 1495,
+        "fn": 1590,
+        "support": 11447,
+        "predicted_count": 11352
+      },
+      "per_type": {
+        "PER": {
+          "precision": 0.8714710252600297,
+          "recall": 0.8866213151927438,
+          "f1": 0.8789808917197452,
+          "tp": 3519,
+          "fp": 519,
+          "fn": 450,
+          "support": 3969,
+          "predicted_count": 4038
+        },
+        "ORG": {
+          "precision": 0.8485277463193658,
+          "recall": 0.8028395392445754,
+          "f1": 0.8250516173434275,
+          "tp": 2997,
+          "fp": 535,
+          "fn": 736,
+          "support": 3733,
+          "predicted_count": 3532
+        },
+        "LOC": {
+          "precision": 0.8833950290851401,
+          "recall": 0.8921228304405875,
+          "f1": 0.8877374784110534,
+          "tp": 3341,
+          "fp": 441,
+          "fn": 404,
+          "support": 3745,
+          "predicted_count": 3782
+        }
+      },
+      "groups_without_support": [],
+      "by_span_length": {
+        "single_token": {
+          "precision": 0.7772870662460568,
+          "recall": 0.7350835322195705,
+          "f1": 0.7555964428089544,
+          "tp": 1232,
+          "fp": 353,
+          "fn": 444,
+          "support": 1676,
+          "predicted_count": 1585
+        },
+        "multi_token": {
+          "precision": 0.8830756629466571,
+          "recall": 0.8827141541295671,
+          "f1": 0.8828948715323983,
+          "tp": 8625,
+          "fp": 1142,
+          "fn": 1146,
+          "support": 9771,
+          "predicted_count": 9767
+        }
+      },
+      "error_analysis": {
+        "matching_priority": [
+          "exact_match",
+          "boundary_error_same_type",
+          "type_error_same_boundary",
+          "other_overlap_error",
+          "missed_entity",
+          "spurious_prediction"
+        ],
+        "counts": {
+          "exact_match": 9857,
+          "boundary_error_same_type": 426,
+          "type_error_same_boundary": 684,
+          "other_overlap_error": 135,
+          "missed_entity": 345,
+          "spurious_prediction": 250
+        },
+        "by_reference_type": {
+          "PER": {
+            "exact_match": 3519,
+            "boundary_error_same_type": 126,
+            "type_error_same_boundary": 207,
+            "other_overlap_error": 31,
+            "missed_entity": 86
+          },
+          "ORG": {
+            "exact_match": 2997,
+            "boundary_error_same_type": 189,
+            "type_error_same_boundary": 336,
+            "other_overlap_error": 50,
+            "missed_entity": 161
+          },
+          "LOC": {
+            "exact_match": 3341,
+            "boundary_error_same_type": 111,
+            "type_error_same_boundary": 141,
+            "other_overlap_error": 54,
+            "missed_entity": 98
+          }
+        }
+      }
+    }
+  },
+  "performance_delta_selected_minus_baseline": {
+    "micro_precision": 0.6813226098695185,
+    "micro_recall": 0.5908098191665938,
+    "micro_f1": 0.6436396803845384,
+    "token_accuracy": 0.25853090532716627,
+    "per_type_f1": {
+      "PER": 0.5512432597019576,
+      "ORG": 0.5918727071294412,
+      "LOC": 0.7743779697027076
+    }
+  },
+  "selected_beats_baseline_on_test": true,
+  "dataset_conflicts_on_eval": {
+    "official_test_internal_conflicts": [
+      {
+        "tokens": [
+          "Leo",
+          "Soekoto",
+          ",",
+          "SJ",
+          "."
+        ],
+        "occurrences": [
+          {
+            "row_index": 1114,
+            "tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "O",
+              "O"
+            ]
+          },
+          {
+            "row_index": 8562,
+            "tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "B-ORG",
+              "O"
+            ]
+          }
+        ]
+      }
+    ],
+    "treatment": "Preserved official valid test rows as-is to avoid altering benchmark ground truth. Any deterministic model predicting one tag sequence for identical input tokens can match at most one of the conflicting annotations."
+  },
+  "qualitative_examples": {
+    "selection_rules": {
+      "single_token_success": "First test row with >=1 single-token entity and F1 == 1.0 (no multi-token entities preferred).",
+      "single_token_failure": "First test row with >=1 single-token entity and F1 < 1.0 (no multi-token entities preferred).",
+      "multi_token_success": "First test row with >=1 multi-token entity (len >= 2) and F1 == 1.0.",
+      "multi_token_failure": "First test row with >=1 multi-token entity (len >= 2) and F1 < 1.0.",
+      "adjacent_entities": "First test row containing directly adjacent reference entities (end_token == next.start_token).",
+      "internal_test_conflict": "Any test row belonging to a token sequence with conflicting labels inside official test."
+    },
+    "examples": {
+      "single_token_success": {
+        "example_id": "test:00015",
+        "tokens": [
+          "Ia",
+          "lahir",
+          "di",
+          "Paris",
+          ",",
+          "Perancis",
+          "."
+        ],
+        "target_tags": [
+          "O",
+          "O",
+          "O",
+          "B-LOC",
+          "O",
+          "B-LOC",
+          "O"
+        ],
+        "target_entities": [
+          {
+            "start_token": 3,
+            "end_token": 4,
+            "type": "LOC",
+            "tokens": [
+              "Paris"
+            ],
+            "text": "Paris"
+          },
+          {
+            "start_token": 5,
+            "end_token": 6,
+            "type": "LOC",
+            "tokens": [
+              "Perancis"
+            ],
+            "text": "Perancis"
+          }
+        ],
+        "selected_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "B-LOC",
+          "O",
+          "B-LOC",
+          "O"
+        ],
+        "selected_pred_entities": [
+          {
+            "start_token": 3,
+            "end_token": 4,
+            "type": "LOC",
+            "tokens": [
+              "Paris"
+            ],
+            "text": "Paris"
+          },
+          {
+            "start_token": 5,
+            "end_token": 6,
+            "type": "LOC",
+            "tokens": [
+              "Perancis"
+            ],
+            "text": "Perancis"
+          }
+        ],
+        "baseline_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "B-ORG",
+          "O",
+          "B-LOC",
+          "O"
+        ],
+        "baseline_pred_entities": [
+          {
+            "start_token": 3,
+            "end_token": 4,
+            "type": "ORG",
+            "tokens": [
+              "Paris"
+            ],
+            "text": "Paris"
+          },
+          {
+            "start_token": 5,
+            "end_token": 6,
+            "type": "LOC",
+            "tokens": [
+              "Perancis"
+            ],
+            "text": "Perancis"
+          }
+        ],
+        "selected_score": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "ref_count": 2,
+          "pred_count": 2,
+          "error_counts": {
+            "exact_match": 2
+          }
+        }
+      },
+      "single_token_failure": {
+        "example_id": "test:00010",
+        "tokens": [
+          "Lalu",
+          ",",
+          "Hades",
+          "menculik",
+          "Proserpine",
+          "kedunia",
+          "bawah",
+          "."
+        ],
+        "target_tags": [
+          "O",
+          "O",
+          "B-LOC",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        "target_entities": [
+          {
+            "start_token": 2,
+            "end_token": 3,
+            "type": "LOC",
+            "tokens": [
+              "Hades"
+            ],
+            "text": "Hades"
+          }
+        ],
+        "selected_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "B-ORG",
+          "O",
+          "O",
+          "O"
+        ],
+        "selected_pred_entities": [
+          {
+            "start_token": 4,
+            "end_token": 5,
+            "type": "ORG",
+            "tokens": [
+              "Proserpine"
+            ],
+            "text": "Proserpine"
+          }
+        ],
+        "baseline_pred_tags": [
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        "baseline_pred_entities": [],
+        "selected_score": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "f1": 0.0,
+          "ref_count": 1,
+          "pred_count": 1,
+          "error_counts": {
+            "missed_entity": 1,
+            "spurious_prediction": 1
+          }
+        }
+      },
+      "multi_token_success": {
+        "example_id": "test:00000",
+        "tokens": [
+          "ALIH",
+          "Taman",
+          "Nasional",
+          "Tunku",
+          "Abdul",
+          "Rahman"
+        ],
+        "target_tags": [
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG"
+        ],
+        "target_entities": [
+          {
+            "start_token": 1,
+            "end_token": 6,
+            "type": "ORG",
+            "tokens": [
+              "Taman",
+              "Nasional",
+              "Tunku",
+              "Abdul",
+              "Rahman"
+            ],
+            "text": "Taman Nasional Tunku Abdul Rahman"
+          }
+        ],
+        "selected_pred_tags": [
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG"
+        ],
+        "selected_pred_entities": [
+          {
+            "start_token": 1,
+            "end_token": 6,
+            "type": "ORG",
+            "tokens": [
+              "Taman",
+              "Nasional",
+              "Tunku",
+              "Abdul",
+              "Rahman"
+            ],
+            "text": "Taman Nasional Tunku Abdul Rahman"
+          }
+        ],
+        "baseline_pred_tags": [
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "B-PER",
+          "I-PER",
+          "I-PER"
+        ],
+        "baseline_pred_entities": [
+          {
+            "start_token": 1,
+            "end_token": 3,
+            "type": "ORG",
+            "tokens": [
+              "Taman",
+              "Nasional"
+            ],
+            "text": "Taman Nasional"
+          },
+          {
+            "start_token": 3,
+            "end_token": 6,
+            "type": "PER",
+            "tokens": [
+              "Tunku",
+              "Abdul",
+              "Rahman"
+            ],
+            "text": "Tunku Abdul Rahman"
+          }
+        ],
+        "selected_score": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "ref_count": 1,
+          "pred_count": 1,
+          "error_counts": {
+            "exact_match": 1
+          }
+        }
+      },
+      "multi_token_failure": {
+        "example_id": "test:00004",
+        "tokens": [
+          "ALIH",
+          "Progresif",
+          "Demokratik",
+          "Tribun",
+          "-",
+          "Bahrain"
+        ],
+        "target_tags": [
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG"
+        ],
+        "target_entities": [
+          {
+            "start_token": 1,
+            "end_token": 6,
+            "type": "ORG",
+            "tokens": [
+              "Progresif",
+              "Demokratik",
+              "Tribun",
+              "-",
+              "Bahrain"
+            ],
+            "text": "Progresif Demokratik Tribun - Bahrain"
+          }
+        ],
+        "selected_pred_tags": [
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "I-ORG",
+          "O",
+          "O"
+        ],
+        "selected_pred_entities": [
+          {
+            "start_token": 1,
+            "end_token": 4,
+            "type": "ORG",
+            "tokens": [
+              "Progresif",
+              "Demokratik",
+              "Tribun"
+            ],
+            "text": "Progresif Demokratik Tribun"
+          }
+        ],
+        "baseline_pred_tags": [
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "O",
+          "O",
+          "B-ORG"
+        ],
+        "baseline_pred_entities": [
+          {
+            "start_token": 1,
+            "end_token": 3,
+            "type": "ORG",
+            "tokens": [
+              "Progresif",
+              "Demokratik"
+            ],
+            "text": "Progresif Demokratik"
+          },
+          {
+            "start_token": 5,
+            "end_token": 6,
+            "type": "ORG",
+            "tokens": [
+              "Bahrain"
+            ],
+            "text": "Bahrain"
+          }
+        ],
+        "selected_score": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "f1": 0.0,
+          "ref_count": 1,
+          "pred_count": 1,
+          "error_counts": {
+            "boundary_error_same_type": 1
+          }
+        }
+      },
+      "adjacent_entities": {
+        "example_id": "test:00191",
+        "tokens": [
+          "Good",
+          "Job",
+          ",",
+          "Good",
+          "Job",
+          "''"
+        ],
+        "target_tags": [
+          "B-ORG",
+          "I-ORG",
+          "I-ORG",
+          "B-ORG",
+          "I-ORG",
+          "O"
+        ],
+        "target_entities": [
+          {
+            "start_token": 0,
+            "end_token": 3,
+            "type": "ORG",
+            "tokens": [
+              "Good",
+              "Job",
+              ","
+            ],
+            "text": "Good Job ,"
+          },
+          {
+            "start_token": 3,
+            "end_token": 5,
+            "type": "ORG",
+            "tokens": [
+              "Good",
+              "Job"
+            ],
+            "text": "Good Job"
+          }
+        ],
+        "selected_pred_tags": [
+          "B-PER",
+          "I-PER",
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "O"
+        ],
+        "selected_pred_entities": [
+          {
+            "start_token": 0,
+            "end_token": 2,
+            "type": "PER",
+            "tokens": [
+              "Good",
+              "Job"
+            ],
+            "text": "Good Job"
+          },
+          {
+            "start_token": 3,
+            "end_token": 5,
+            "type": "ORG",
+            "tokens": [
+              "Good",
+              "Job"
+            ],
+            "text": "Good Job"
+          }
+        ],
+        "baseline_pred_tags": [
+          "B-ORG",
+          "O",
+          "O",
+          "B-ORG",
+          "O",
+          "O"
+        ],
+        "baseline_pred_entities": [
+          {
+            "start_token": 0,
+            "end_token": 1,
+            "type": "ORG",
+            "tokens": [
+              "Good"
+            ],
+            "text": "Good"
+          },
+          {
+            "start_token": 3,
+            "end_token": 4,
+            "type": "ORG",
+            "tokens": [
+              "Good"
+            ],
+            "text": "Good"
+          }
+        ],
+        "selected_score": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "f1": 0.5,
+          "ref_count": 2,
+          "pred_count": 2,
+          "error_counts": {
+            "exact_match": 1,
+            "other_overlap_error": 1
+          }
+        }
+      }
+    },
+    "internal_test_conflicts": [
+      {
+        "tokens": [
+          "Leo",
+          "Soekoto",
+          ",",
+          "SJ",
+          "."
+        ],
+        "rows": [
+          {
+            "example_id": "test:01114",
+            "tokens": [
+              "Leo",
+              "Soekoto",
+              ",",
+              "SJ",
+              "."
+            ],
+            "target_tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "O",
+              "O"
+            ],
+            "target_entities": [
+              {
+                "start_token": 0,
+                "end_token": 2,
+                "type": "PER",
+                "tokens": [
+                  "Leo",
+                  "Soekoto"
+                ],
+                "text": "Leo Soekoto"
+              }
+            ],
+            "selected_pred_tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "O",
+              "O"
+            ],
+            "selected_pred_entities": [
+              {
+                "start_token": 0,
+                "end_token": 2,
+                "type": "PER",
+                "tokens": [
+                  "Leo",
+                  "Soekoto"
+                ],
+                "text": "Leo Soekoto"
+              }
+            ],
+            "baseline_pred_tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "O",
+              "O"
+            ],
+            "baseline_pred_entities": [
+              {
+                "start_token": 0,
+                "end_token": 2,
+                "type": "PER",
+                "tokens": [
+                  "Leo",
+                  "Soekoto"
+                ],
+                "text": "Leo Soekoto"
+              }
+            ],
+            "selected_score": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1.0,
+              "ref_count": 1,
+              "pred_count": 1,
+              "error_counts": {
+                "exact_match": 1
+              }
+            }
+          },
+          {
+            "example_id": "test:08562",
+            "tokens": [
+              "Leo",
+              "Soekoto",
+              ",",
+              "SJ",
+              "."
+            ],
+            "target_tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "B-ORG",
+              "O"
+            ],
+            "target_entities": [
+              {
+                "start_token": 0,
+                "end_token": 2,
+                "type": "PER",
+                "tokens": [
+                  "Leo",
+                  "Soekoto"
+                ],
+                "text": "Leo Soekoto"
+              },
+              {
+                "start_token": 3,
+                "end_token": 4,
+                "type": "ORG",
+                "tokens": [
+                  "SJ"
+                ],
+                "text": "SJ"
+              }
+            ],
+            "selected_pred_tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "O",
+              "O"
+            ],
+            "selected_pred_entities": [
+              {
+                "start_token": 0,
+                "end_token": 2,
+                "type": "PER",
+                "tokens": [
+                  "Leo",
+                  "Soekoto"
+                ],
+                "text": "Leo Soekoto"
+              }
+            ],
+            "baseline_pred_tags": [
+              "B-PER",
+              "I-PER",
+              "O",
+              "O",
+              "O"
+            ],
+            "baseline_pred_entities": [
+              {
+                "start_token": 0,
+                "end_token": 2,
+                "type": "PER",
+                "tokens": [
+                  "Leo",
+                  "Soekoto"
+                ],
+                "text": "Leo Soekoto"
+              }
+            ],
+            "selected_score": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.6666666666666666,
+              "ref_count": 2,
+              "pred_count": 1,
+              "error_counts": {
+                "exact_match": 1,
+                "missed_entity": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
